@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalhos em Destaque — Yasmin Gabrielli</title>
+  <link rel="stylesheet" href="css/trabalhos.css">
+</head>
+
+<body>
+
+  <nav class="Menu">
+    <img src="fotos/logo_yasmin.png" alt="Logo Yasmin" class="logo">
+    <div class="nav-links" id="nav-links">
+      <a href="./index.html">Sobre</a>
+      <a href="trabalhos.html" class="active">Trabalhos</a>
+      <a href="atividades.html">Atividades Extras</a>
+      <a href="./CURRICULO YAS/curriculo.html" class="btn-curriculo">Currículo</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </nav>
+
+  <div class="titulo">
+    <h1>Trabalhos em <em>Destaque</em></h1>
+    <p>Projetos desenvolvidos ao longo do curso de Sistemas para Internet</p>
+  </div>
+
+  <main class="TrabalhosDestaque" aria-label="Lista de trabalhos">
+    <div class="trabalhos">
+
+      <article class="card-trabalho reveal">
+        <div class="card-number" aria-hidden="true">01</div>
+        <h2>Site de um Livro</h2>
+        <p>Atividade desenvolvida utilizando o Google Sites para criar uma página dedicada à apresentação de um livro.
+        </p>
+        <a href="https://sites.google.com/view/livroweb/home" target="_blank" class="btn-projeto"
+          aria-label="Ver projeto: Site de um Livro (abre em nova aba)">Ver Projeto →</a>
+      </article>
+
+      <article class="card-trabalho reveal">
+        <div class="card-number" aria-hidden="true">02</div>
+        <h2>Design Digital</h2>
+        <p>Atividades práticas de design utilizando ferramentas como Photoshop, explorando composição e edição visual.
+        </p>
+        <a href="trabalhos/demon slayer.psd" class="btn-projeto" aria-label="Ver projeto: Design Digital">Ver Projeto
+          →</a>
+      </article>
+
+      <article class="card-trabalho reveal">
+        <div class="card-number" aria-hidden="true">03</div>
+        <h2>Trabalho Interdisciplinar</h2>
+        <p>Projeto desenvolvido para apresentação em sala utilizando HTML e CSS com foco em estrutura e estilo.</p>
+        <a href="trabalhos/trabalho-inter-V-04.1.rar" class="btn-projeto"
+          aria-label="Ver projeto: Trabalho Interdisciplinar">Ver Projeto →</a>
+      </article>
+
+    </div>
+  </main>
+
+  <button id="btn-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑</button>
+
+  <footer>
+    <div class="footer-logos">
+      <a href="https://www.fateclins.edu.br/web/" target="_blank">
+        <img src="fotos/logo_fatec_br.png" alt="Logo da Fatec" class="fatec">
+      </a>
+      <a href="https://www.instagram.com/yas.min_yes?igsh=MW9pa2M1Mm5odDg1MQ==" target="_blank">
+        <img src="fotos/instagram foto logo.png" alt="Instagram" class="insta">
+      </a>
+    </div>
+    <p class="footer-copy">&copy; Desenvolvido por Yasmin G.Rodrigues</p>
+  </footer>
+
+  <script>
+    function iniciarMenu() {
+      const botaoMenu = document.querySelector('.menu-toggle');
+      const linksNavegacao = document.querySelector('.nav-links');
+
+      function alternarMenu() {
+        let estaAberto = linksNavegacao.classList.toggle('open');
+        botaoMenu.setAttribute('aria-expanded', estaAberto);
+        botaoMenu.setAttribute('aria-label', estaAberto ? 'Fechar menu' : 'Abrir menu');
+      }
+
+      botaoMenu.addEventListener('click', alternarMenu);
+    }
+
+    function iniciarBtnTopo() {
+      let btnTopo = document.getElementById('btn-topo');
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 300) {
+          btnTopo.classList.add('visivel');
+          btnTopo.removeAttribute('aria-hidden');
+        } else {
+          btnTopo.classList.remove('visivel');
+          btnTopo.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      btnTopo.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('conteudo-principal').focus();
+      });
+    }
+
+    function iniciarReveal() {
+      const secoes = document.querySelectorAll('.reveal');
+
+      const observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visivel');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      secoes.forEach(function (secao) {
+        observador.observe(secao);
+      });
+    }
+
+    iniciarMenu();
+    iniciarBtnTopo();
+    iniciarReveal();
+  </script>
+
+</body>
+
+</html>

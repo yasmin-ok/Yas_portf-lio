@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atividades Extras — Yasmin Gabrielli</title>
+  <link rel="stylesheet" href="css/atividades.css">
+</head>
+
+<body>
+
+  <nav class="Menu">
+    <img src="fotos/logo_yasmin.png" alt="Logo Yasmin" class="logo">
+    <div class="nav-links" id="nav-links">
+      <a href="./index.html">Sobre</a>
+      <a href="./trabalhos.html">Trabalhos</a>
+      <a href="./CURRICULO YAS/curriculo.html" class="btn-curriculo">Currículo</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </nav>
+
+  <div class="pagina-principal">
+    <h1>Atividades <em>Extras</em></h1>
+    <p>Trabalhos desenvolvidos em sala de aula e projetos complementares</p>
+  </div>
+
+  <section class="atividades reveal" aria-label="Prática de Design">
+    <h2>Prática de Design</h2>
+    <p>Atividades visuais criadas em sala de aula explorando composição e estética digital.</p>
+    <div class="img-design">
+      <figure>
+        <img src="fotos/Atividade ariana grande.png" alt="Atividade Ariana Grande">
+        <figcaption>Composição — Ariana Grande</figcaption>
+      </figure>
+      <figure>
+        <img src="fotos/Yasmin Café e Arte (P1).png" alt="Café & Arte">
+        <figcaption>Café &amp; Arte — P1</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="Padrões reveal" aria-label="Padrões de Projeto">
+    <h2>Padrões de Projeto de Sítios Internet I</h2>
+    <p>Galeria de imagens desenvolvida como projeto da disciplina.</p>
+    <a href="trabalhos/Minha galeria de imagens.zip" class="img-link">
+      <figure>
+        <img src="fotos/Galeria de imagens.png" alt="Minha Galeria de Imagens">
+        <figcaption>Baixar — Minha Galeria de Imagens</figcaption>
+      </figure>
+    </a>
+  </section>
+
+  <section class="Redes reveal" aria-label="Redes e Internet">
+    <h2>Redes e Internet</h2>
+    <p class="redes-texto">Projeto desenvolvido para a avaliação P1 da disciplina de Redes e Internet.</p>
+    <a href="trabalhos/redes e internet.download" class="btn-projeto">Ver Projeto →</a>
+  </section>
+
+  <button id="btn-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑</button>
+
+  <footer>
+    <div class="footer-logos">
+      <a href="https://www.fateclins.edu.br/web/" target="_blank">
+        <img src="fotos/logo_fatec_br.png" alt="Logo da Fatec" class="fatec">
+      </a>
+      <a href="https://www.instagram.com/yas.min_yes?igsh=MW9pa2M1Mm5odDg1MQ==" target="_blank">
+        <img src="fotos/instagram foto logo.png" alt="Instagram" class="insta">
+      </a>
+    </div>
+    <p class="footer-copy">&copy; Desenvolvido por Yasmin G.Rodrigues</p>
+  </footer>
+
+  <script>
+  function iniciarMenu() {
+    const botaoMenu = document.querySelector('.menu-toggle');
+    const linksNavegacao = document.querySelector('.nav-links');
+
+    function alternarMenu() {
+      let estaAberto = linksNavegacao.classList.toggle('open');
+      botaoMenu.setAttribute('aria-expanded', estaAberto);
+      botaoMenu.setAttribute('aria-label', estaAberto ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    botaoMenu.addEventListener('click', alternarMenu);
+  }
+
+  function iniciarBtnTopo() {
+    let btnTopo = document.getElementById('btn-topo');
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) {
+        btnTopo.classList.add('visivel');
+        btnTopo.removeAttribute('aria-hidden');
+      } else {
+        btnTopo.classList.remove('visivel');
+        btnTopo.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    btnTopo.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('conteudo-principal').focus();
+    });
+  }
+
+  function iniciarReveal() {
+    const secoes = document.querySelectorAll('.reveal');
+
+    const observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visivel');
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    secoes.forEach(function (secao) {
+      observador.observe(secao);
+    });
+  }
+
+  iniciarMenu();
+  iniciarBtnTopo();
+  iniciarReveal();
+</script>
+</body>
+
+</html>

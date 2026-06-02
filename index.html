@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasmin Gabrielli — Portfólio Digital</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+  <nav class="Menu">
+    <img src="fotos/logo_yasmin.png" alt="Logo Yasmin" class="logo">
+    <div class="nav-links" id="nav-links">
+      <a href="#Sobre">Sobre</a>
+      <a href="#qualificacoes">Qualificações</a>
+      <a href="#disciplina">Disciplinas</a>
+      <a href="trabalhos.html">Trabalhos</a>
+      <a href="./CURRICULO YAS/curriculo.html" class="btn-curriculo">Currículo</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </nav>
+
+  <section id="conteudo-principal" class="Pagina reveal">
+    <div class="pagina-principal">
+      <p class="subtitulo">Estudante de Sistemas para Internet</p>
+      <h1>Yasmin Gabrielli Rodrigues</h1>
+      <div class="botoes">
+        <div class="btn-projeto">
+          <a href="atividades.html" target="_blank">Projetos</a>
+        </div>
+        <a href="./CURRICULO YAS/curriculo.html" class="btn-hero-curriculo">Currículo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="Sobre" class="About reveal" aria-label="Sobre mim">
+    <div class="Sobre">
+      <h2>Sobre</h2>
+      <p class="sobre-texto">
+        Olá, me chamo Yasmin e sou aluna da Fatec, na cidade de Lins, estou realizando o curso Sistemas para Internet.
+        No começo, não me interessava muito por tecnologia, mas ao longo do tempo percebi como ela pode transformar
+        ideias em soluções práticas e criativas. Ao estudar os conteúdos da área, percebi que não se trata apenas de
+        dominar ferramentas, mas de entender o contexto da tecnologia em nossas vidas e como ela é importante no dia á
+        dia.</p>
+    </div>
+    <div class="foto">
+      <img src="fotos/foto yas.jpg" alt="Yasmin Gabrielli">
+    </div>
+    </div>
+  </section>
+
+  <section id="qualificacoes" class="section-qualificacoes reveal" aria-label="Qualificações">
+    <div class="qualificação">
+      <h2>Qualificações</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="qualificacoes-layout">
+      <div class="cards-grid">
+        <div class="card">
+          <p>Conhecimento em Informática</p>
+        </div>
+        <div class="card">
+          <p>Organização</p>
+        </div>
+        <div class="card">
+          <p>Experiência com ferramentas de design digital</p>
+        </div>
+        <div class="card">
+          <p>Criatividade</p>
+        </div>
+        <div class="card">
+          <p>Conhecimento em Word e PowerPoint</p>
+        </div>
+        <div class="card">
+          <p>Trabalho em Equipe</p>
+        </div>
+      </div>
+
+      <div class="certificados">
+        <h3>Certificados Complementares</h3>
+        <ul>
+          <li>Curso profissionalizante de Estética</li>
+          <li>Projeto "Profissionais Avante" — Artes Cênicas</li>
+          <li>Projetos de Programação no Alura</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="disciplina" class="disciplinas reveal" aria-label="Disciplinas cursadas">
+    <h2>Disciplinas</h2>
+    <div class="semestres">
+      <div class="semestre">
+        <h3>1º Semestre</h3>
+        <ul>
+          <li><a href="fotos/cartao visita yasmin.jpg">Design Digital</a></li>
+          <li>Padrões de Projeto de Sítios Internet</li>
+          <li>Criação de Conteúdo na Web</li>
+          <li>Leitura e Produção de Textos</a></li>
+          <li>Algoritmos e Lógica de Programação</li>
+          <li>Bases da Internet</li>
+          <li>Fundamentos de Matemática Elementar</li>
+          <li>Inglês I</li>
+        </ul>
+      </div>
+      <div class="semestre">
+        <h3>2º Semestre</h3>
+        <ul>
+          <li>Prática de Design</li>
+          <li>Padrões de Projeto de Sítios Internet II</li>
+          <li>Redes e Internet</li>
+          <li>Estrutura de Dados</li>
+          <li>Matemática Discreta</li>
+          <li>Inglês II</li>
+          <li>Legislação Aplicada à Internet</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <button id="btn-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑</button>
+
+  <footer>
+    <div class="footer-logos">
+      <a href="https://www.fateclins.edu.br/web/" target="_blank">
+        <img src="fotos/logo_fatec_br.png" alt="Logo da Fatec" class="fatec">
+      </a>
+      <a href="https://www.instagram.com/yas.min_yes?igsh=MW9pa2M1Mm5odDg1MQ==" target="_blank">
+        <img src="fotos/instagram foto logo.png" alt="Instagram" class="insta">
+      </a>
+    </div>
+    <p class="footer-copy">&copy; Desenvolvido por Yasmin G.Rodrigues</p>
+  </footer>
+
+  <script>
+    function iniciarMenu() {
+      const botaoMenu = document.querySelector('.menu-toggle');
+      const linksNavegacao = document.querySelector('.nav-links');
+
+      function alternarMenu() {
+        let estaAberto = linksNavegacao.classList.toggle('open');
+        botaoMenu.setAttribute('aria-expanded', estaAberto);
+        botaoMenu.setAttribute('aria-label', estaAberto ? 'Fechar menu' : 'Abrir menu');
+      }
+
+      botaoMenu.addEventListener('click', alternarMenu);
+    }
+
+    function iniciarBtnTopo() {
+      let btnTopo = document.getElementById('btn-topo');
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 300) {
+          btnTopo.classList.add('visivel');
+          btnTopo.removeAttribute('aria-hidden');
+        } else {
+          btnTopo.classList.remove('visivel');
+          btnTopo.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      btnTopo.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('conteudo-principal').focus();
+      });
+    }
+
+    function iniciarReveal() {
+      const secoes = document.querySelectorAll('.reveal');
+
+      const observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visivel');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      secoes.forEach(function (secao) {
+        observador.observe(secao);
+      });
+    }
+
+    iniciarMenu();
+    iniciarBtnTopo();
+    iniciarReveal();
+  </script>
+
+</body>
+
+</html>

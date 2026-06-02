@@ -1,0 +1,201 @@
+* {
+  --purple: rgb(71, 55, 109);
+  --lavender: #c8c8ec;
+  --sky: rgb(137, 208, 236);
+  --white: #ffffff;
+  --text-dark: #2a2535;
+  --text-mid: #5a5070;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--lavender);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.estrutura-curriculo {
+  display: flex;
+  max-width: 860px;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(71, 55, 109, 0.2);
+}
+
+.curriculo-lateral {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--purple);
+  color: var(--white);
+  padding: 40px 28px;
+}
+
+.cv-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--lavender);
+  margin: 0 auto 24px;
+}
+
+.curriculo-lateral h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 32px;
+  color: var(--white);
+}
+
+.curriculo-lateral h1 em {
+  font-style: italic;
+  color: var(--sky);
+}
+
+.curriculo-lateral section {
+  margin-bottom: 28px;
+}
+
+.curriculo-lateral h3 {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 200, 236, 0.25);
+  padding-bottom: 6px;
+}
+
+.curriculo-lateral ul {
+  list-style: none;
+}
+
+.curriculo-lateral li {
+  font-size: 0.87rem;
+  color: rgba(255, 255, 255, 0.82);
+  padding: 5px 0;
+  line-height: 1.4;
+}
+
+.cv-main {
+  flex: 1;
+  background: var(--white);
+  padding: 48px 40px;
+}
+
+.cv-section {
+  margin-bottom: 36px;
+}
+
+.cv-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--purple);
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--lavender);
+}
+
+.cv-section p {
+  color: var(--text-mid);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.cv-item {
+  margin-bottom: 14px;
+}
+
+.cv-item strong {
+  display: block;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.cv-item p {
+  color: var(--text-mid);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.formação {
+  display: inline-block;
+  background: var(--lavender);
+  color: var(--purple);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 700px) {
+ 
+  body {
+    padding: 0;
+    align-items: flex-start;
+  }
+ 
+  .estrutura-curriculo {
+    flex-direction: column;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+ 
+  .curriculo-lateral {
+    width: 100%;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+ 
+  .curriculo-lateral h1 {
+    font-size: 1.3rem;
+  }
+ 
+  .cv-photo {
+    width: 100px;
+    height: 100px;
+  }
+ 
+  .cv-main {
+    padding: 32px 24px;
+  }
+}
+ 
+@media (max-width: 400px) {
+ 
+  .curriculo-lateral {
+    padding: 24px 16px;
+  }
+ 
+  .cv-main {
+    padding: 24px 16px;
+  }
+ 
+  .cv-section h2 {
+    font-size: 1rem;
+  }
+}
+ 
